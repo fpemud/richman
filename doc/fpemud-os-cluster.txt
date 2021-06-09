@@ -1,0 +1,46 @@
+fully manage all the node
+
+node type:
+   1. machine : which can be setup fully by bhw-controller (boot-loader, kernel, initramfs, rootfs, perhaps including BIOS), and controlled (switch-on, switch-off)
+   2. container : can be create/destroy by bhw-controller
+
+how to update:
+   1. initramfs, kernel, rootfs is stored in controller
+   2. update when controller is updated, compile in controller, require node to hard-reboot(for raw-metal) or recreate
+
+node detection:
+   1. 
+
+
+node feature:
+   1. can access internet
+   2. 
+
+
+backend:
+   1. fpemud-os-cluster	bare-metal
+   2. hpe-server	bare-metal
+   2. kubernetes	container
+   3. aliyun		virtual-machine
+
+
+
+application:
+   *. fpemud os update
+   *. emerge
+   *. xmrig
+   *. ethminer
+   *. chia miner
+   *. game
+   *. katago
+   *. 
+
+
+
+for fpemud-os-cluster:
+*. every slave has an agent daemon
+*. initramfs and squashfs is the slave's rootfs, modules is used for slave's kernel
+*. no nfs is used. slave can have it's own hdd to save persistent data, if no hdd is on slave, slave store data in tmpfs.
+   slave's hdd is not used to save system files.
+*. slave should be rebooted for any update on rootfs
+?. slaves are p2p connected, even PXE boot. slaves advertise themself through dns-sd. master has no deemon

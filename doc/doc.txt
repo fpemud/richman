@@ -1,0 +1,32 @@
+find bhw-worker-node through dns-sd, fpemud-os-cluster, static config
+
+bhw-controler run app-instance on bhw-worker-node.
+one bhw-worker-node can run multiple app-instance.
+
+for k8s-cluster,
+every k8s-node should be reported as a bhw-worker-node, so that the topo is accurate.
+bhw-controller don't see pod, it tells k8s-cluster-backend to run app on specific node. k8s-cluster-backend knows how to create pod for this app.
+
+each node has:
+  1. hardware resource topo: cpu, memory, gpu, storage, network?
+  2. os info: os type, kernel version
+  3. app list: xmrig, ethminer, compiler, and version of each app
+  4. status: what app is running, priority, resource used, app and resource relation
+
+
+app must be bhw aware, and must be bhw-backend aware.
+
+for fpemud-os-cluster, app must
+  1. provides install script to install it in cluster-image.
+  2. provides run script to parse json-data and run itself on worker-node.
+
+for k8s, app must
+  1. provides container image (or may be it is ready on cloud)
+  2. provides operator to parse json-data and manage pods.
+
+
+
+for fpemud-os-cluster-backend:
+  1. run
+
+
