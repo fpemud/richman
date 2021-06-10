@@ -20,4 +20,4 @@ for fpemud-os-cluster:
 *. a configure modify engine to replace variables in configure file for each node.
 *. run app though ssh (or ansible?)?
 *. internet access for slave is done by router or wrtd, not provide by fpemud-os-cluster.
-
+*. slave does have a system hdd, so that it can boot with no daemon on master. but when boot failure, it will do pxe boot, so that it can get the newest image.
