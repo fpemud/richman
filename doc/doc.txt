@@ -30,3 +30,31 @@ for fpemud-os-cluster-backend:
   1. run
 
 
+
+
+
+node type:
+   1. machine : which can be setup fully by bhw-controller (boot-loader, kernel, initramfs, rootfs, perhaps including BIOS), and controlled (switch-on, switch-off)
+   2. container : can be create/destroy by bhw-controller
+
+
+backend:
+   1. fpemud-os-cluster	bare-metal
+   2. hpe-server	bare-metal
+   2. kubernetes	container
+   3. aliyun		virtual-machine
+
+
+
+application:
+   *. fpemud os update
+   *. emerge
+   *. xmrig
+   *. ethminer
+   *. chia miner
+   *. game
+   *. katago
+   *. 
+
+
+
