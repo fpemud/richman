@@ -8,7 +8,7 @@ every k8s-node should be reported as a bhw-worker-node, so that the topo is accu
 bhw-controller don't see pod, it tells k8s-cluster-backend to run app on specific node. k8s-cluster-backend knows how to create pod for this app.
 
 each node has:
-  1. hardware resource topo: cpu, memory, gpu, storage, network?
+  1. hardware resource topo: cpu, memory, gpu, storage, hugepage, network?
   2. os info: os type, kernel version
   3. app list: xmrig, ethminer, compiler, and version of each app
   4. status: what app is running, priority, resource used, app and resource relation
@@ -47,7 +47,7 @@ backend:
 
 
 application:
-   *. fpemud os update
+   *. offloadd
    *. emerge
    *. xmrig
    *. ethminer
@@ -57,4 +57,21 @@ application:
    *. 
 
 
+
+
+1. auto overclock
+2. auto poweroff cpucore
+3. 
+
+
+
+
+
+
+
+*. replace UPower, implements it's interface
+*. Do PMQoS
+*. Change cpufreq governor, change devfreq governor
+
+*. cluster support is optional
 
